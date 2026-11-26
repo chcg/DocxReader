@@ -1,0 +1,12 @@
+#pragma once
+
+#define IDD_SETTINGS 101
+#define IDC_IMAGES 1001
+#define IDC_ALT 1002
+#define IDC_HEADINGS 1003
+#define IDC_TABLES 1004
+#define IDC_HEADERS 1005
+#define IDC_FOOTNOTES 1006
+#define IDC_METADATA 1007
+#define IDC_COMMENTS 1008
+#define IDC_HIDDEN 1009

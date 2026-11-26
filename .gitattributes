@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve audited production inputs and upstream notices byte for byte.
+src/** -text
+third_party/** -text
+*.docx binary
+*.dll binary
+*.zip binary

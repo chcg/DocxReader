@@ -1,0 +1,44 @@
+# Build outputs, local tools and editor settings
+/build/
+/dist/
+/.tools/
+/.vs/
+/.vscode/
+.zig-cache/
+__pycache__/
+*.o
+*.obj
+*.res
+*.pdb
+*.dll
+*.exe
+*.zip
+*.user
+*.log
+
+# Local records and document samples
+/audit/
+/archive/
+/private/
+/publication/
+/*AUDIT*.md
+/RELEASE_READINESS.md
+/docs/AUDIT*.md
+/tests/fixtures/
+/tests/**/*results*.json
+/tests/**/*benchmark*.json
+*.doc
+*.docx
+*.docm
+*.dotx
+*.dotm
+*.dmp
+DocxReader.ini
+
+# Local credentials and signing material
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12

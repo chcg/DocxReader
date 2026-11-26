@@ -1,0 +1,47 @@
+#include "resource.h"
+
+IDD_SETTINGS DIALOGEX 0, 0, 226, 161
+STYLE 0x80C808C4
+EXSTYLE 0x00010000
+CAPTION "DocxReader Settings"
+FONT 9, "Segoe UI"
+BEGIN
+    CONTROL "Show image placeholders", IDC_IMAGES, "Button", 0x50010003, 9, 9, 208, 11
+    CONTROL "Show image alternative text", IDC_ALT, "Button", 0x50010003, 19, 23, 198, 11
+    CONTROL "Convert headings to Markdown", IDC_HEADINGS, "Button", 0x50010003, 9, 37, 208, 11
+    CONTROL "Preserve tables", IDC_TABLES, "Button", 0x50010003, 9, 51, 208, 11
+    CONTROL "Include headers and footers", IDC_HEADERS, "Button", 0x50010003, 9, 65, 208, 11
+    CONTROL "Include footnotes", IDC_FOOTNOTES, "Button", 0x50010003, 9, 79, 208, 11
+    CONTROL "Include document metadata", IDC_METADATA, "Button", 0x50010003, 9, 93, 208, 11
+    CONTROL "Include comments", IDC_COMMENTS, "Button", 0x50010003, 9, 107, 208, 11
+    CONTROL "Include hidden Word text", IDC_HIDDEN, "Button", 0x50010003, 9, 121, 208, 11
+    DEFPUSHBUTTON "OK", 1, 111, 139, 50, 14
+    PUSHBUTTON "Cancel", 2, 167, 139, 50, 14
+END
+
+1 VERSIONINFO
+FILEVERSION 1,1,1,0
+PRODUCTVERSION 1,1,1,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x00040004L
+FILETYPE 0x00000002L
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "DocxReader plugin for Notepad++"
+            VALUE "FileVersion", "1.1.1.0"
+            VALUE "InternalName", "DocxReader"
+            VALUE "OriginalFilename", "DocxReader.dll"
+            VALUE "ProductName", "DocxReader"
+            VALUE "ProductVersion", "1.1.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
