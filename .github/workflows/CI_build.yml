@@ -1,0 +1,43 @@
+name: CI_build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+
+    runs-on: windows-latest
+    env:
+      Projectname: DocxReader
+    strategy:
+      fail-fast: false
+      matrix:
+        build_configuration: [Release]
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v7
+
+    - name: Build of plugin dll Release via scripts
+      working-directory: .\
+      run: |
+           $v='0.15.2';$z="$env:TEMP\zig.zip";Invoke-WebRequest "https://ziglang.org/download/$v/zig-x86_64-windows-$v.zip" -OutFile $z;Expand-Archive $z .tools -Force;Write-Host ".tools\zig-x86_64-windows-$v\zig.exe"
+           $nppversion='8.9.9.1';$npp="$env:TEMP\npp.zip";Invoke-WebRequest "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v$nppversion/npp.$nppversion.portable.x64.zip" -OutFile $npp;Expand-Archive $npp .tools -Force;Write-Host ".tools\npp-$nppversion\notepad++.exe"
+           $zig = (Resolve-Path '.tools/zig-x86_64-windows-0.15.2/zig.exe').Path
+           .\build.ps1 -Zig $zig
+           $npp = (Resolve-Path '.tools/npp-8.9.9.1/notepad++.exe').Path
+           .\build.ps1 -Zig $zig -Tests
+           .\tests\pe.ps1 -Dll .\build\DocxReader.dll
+           .\tests\run.ps1
+           .\tests\run.ps1 -NotepadExe $npp -Mode light
+
+    - name: Archive artifacts for plugin admin x64
+      uses: actions/upload-artifact@v7
+      with:
+          path: ./dist/${{ env.Projectname }}-*-x64-plugins-admin.zip
+          archive: false
+
+    - name: Create release on tagging
+      uses: softprops/action-gh-release@v3
+      if: startsWith(github.ref, 'refs/tags/')
+      with:
+          files: ${{ env.Projectname }}-*-plugins-admin.zip
